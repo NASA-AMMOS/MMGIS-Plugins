@@ -1,0 +1,36 @@
+{
+  "uuid": "5fc3739a-9b57-4479-8687-da9d6347cb75",
+  "id": "experimental-s3-mission-files",
+  "name": "S3MissionFiles",
+  "type": "backend",
+  "version": "0.1.0",
+  "tier": "experimental",
+  "engines": { "mmgis": ">=5.5.0", "node": ">=20.0.0" },
+  "description": "Serves mission files that are not on disk from an S3 prefix, so a relative URL such as an image named in a GeoJSON property resolves to S3 while keeping the mission's access control. Read-only; nothing is cached on the server. Disabled unless MISSIONS_S3_URI is set.",
+  "descriptionFull": {
+    "title": "A request for /Missions/<mission>/<path> that MMGIS's own file route cannot answer from disk is streamed from <MISSIONS_S3_URI><mission>/<path>. It runs only after the site login and MMGIS's mission-viewing check (which it also applies itself), accepts GET and HEAD only, forwards Range, If-None-Match and If-Modified-Since, and lets the browser cache the response (Cache-Control: private). Credentials come from the AWS default chain, such as an ECS task role.",
+    "example": {
+      "MISSIONS_S3_URI": "(string) s3://my-bucket/missions/ [default unset: plugin disabled]",
+      "MISSIONS_S3_MAX_AGE": "(number) seconds the browser may reuse a file without asking again [default 3600]"
+    }
+  },
+  "priority": 1000,
+  "overridable": true,
+  "routes": {
+    "prefix": "/Missions",
+    "auth": "mission"
+  },
+  "envs": {
+    "MISSIONS_S3_URI": "(string) s3://bucket/prefix/ that mirrors the Missions folder: /Missions/<mission>/<path> is read from <prefix><mission>/<path>. Unset disables the plugin [default unset]",
+    "MISSIONS_S3_MAX_AGE": "(number) Cache-Control max-age, in seconds, sent with every file [default 3600]",
+    "MISSIONS_S3_REGION": "(string) The bucket's region, if not AWS_REGION [default AWS_REGION]"
+  },
+  "dependencies": {
+    "npm": {
+      "@aws-sdk/client-s3": "3.1193.0"
+    }
+  },
+  "author": "jl-0",
+  "license": "Apache-2.0",
+  "repository": "https://github.com/NASA-AMMOS/MMGIS-Plugins"
+}
