@@ -212,12 +212,19 @@ function CubeGLPanel() {
                 return
             }
             if (!cubeRef.current) return
-            const id = ++readIdRef.current
             const map = Map_.map
             const win = cellWindow(bounds, spectra.grid, MAX_CUBE)
             const { r0, r1, c0, c1 } = win
             const nr = r1 - r0,
                 nc = c1 - c0
+            // A box off the grid is clamped to a single cell at its edge.
+            if (nr < 2 || nc < 2) {
+                setCubeStat(
+                    'no cube there: the box is outside the spectra grid, or under 2 cells across'
+                )
+                return
+            }
+            const id = ++readIdRef.current
             const chunk = spectra.arr.chunks ?? [wavelengthsRef.current.length || 200, 16, 16]
             const nChunks =
                 Math.ceil(nr / chunk[1]) *
@@ -306,7 +313,11 @@ function CubeGLPanel() {
             setClip([0, 1])
             setThreshold(0)
 
-            const km = ((nc * spectra.grid.resX) / 1000).toFixed(1)
+            // From the footprint: the grid's own units may be degrees.
+            const [[south, west], [, east]] = windowBounds(win, spectra.grid)
+            const km = (
+                L.latLng(south, west).distanceTo(L.latLng(south, east)) / 1000
+            ).toFixed(1)
             const mb = ((data.length * 4) / 1e6).toFixed(0)
             setCubeStat(
                 `${nx} × ${ny} cells (~${km} km) × ${nz} bands` +
