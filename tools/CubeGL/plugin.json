@@ -1,0 +1,34 @@
+{
+  "uuid": "ed091269-b76c-4e93-907a-e24065890978",
+  "id": "experimental-cubegl",
+  "name": "CubeGL",
+  "version": "1.0.0",
+  "type": "tool",
+  "tier": "experimental",
+  "engines": {
+    "mmgis": ">=5.5.12"
+  },
+  "overridable": true,
+  "defaultIcon": "cube-outline",
+  "description": "Volume-render the full spectral cube under a box drawn on a hyperspectral Zarr layer.",
+  "descriptionFull": {
+    "title": "Draw a box on an active Zarr layer to view its spectra as a 3D cube: composite, maximum intensity or orthogonal slices, with wavelength clipping and scrubbing. The layer's store must carry a native-grid spectra group, named by its spectra_group attribute, and a wavelengths_nm attribute. Other Zarr stores draw on the map but have no cube.",
+    "example": {}
+  },
+  "hasVars": false,
+  "paths": {
+    "CubeGLTool": "./CubeGLTool"
+  },
+  "pluginDependencies": [
+    "core/layertypes/Zarr"
+  ],
+  "dependencies": {
+    "npm": {
+      "zarrita": "0.7.3",
+      "proj4": "^2.8.1"
+    }
+  },
+  "author": "Originaljsx",
+  "license": "Apache-2.0",
+  "repository": "https://github.com/NASA-AMMOS/MMGIS-Plugins"
+}

@@ -1,0 +1,91 @@
+.cubeGLTool_content {
+    padding: 8px 12px 16px;
+    color: var(--color-a6);
+    font-size: 12px;
+    overflow-y: auto;
+    max-height: calc(100vh - 189px);
+}
+.cubeGLTool_status {
+    color: var(--color-a4);
+    margin-bottom: 8px;
+    min-height: 1.2em;
+}
+.cubeGLTool_row {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+    margin-bottom: 8px;
+}
+.cubeGLTool_row > * {
+    flex: 1;
+}
+.cubeGLTool_canvas {
+    width: 100%;
+    height: 260px;
+    display: block;
+    cursor: grab;
+    background: radial-gradient(ellipse at 50% 45%, #12182a 0%, #05070d 72%);
+    border-radius: 4px;
+    touch-action: none;
+    margin-bottom: 6px;
+}
+.cubeGLTool_canvas:active {
+    cursor: grabbing;
+}
+.cubeGLTool_stat {
+    color: var(--color-h);
+    margin-bottom: 10px;
+    min-height: 1.2em;
+    font-size: 11px;
+}
+.cubeGLTool_label {
+    display: block;
+    margin-top: 8px;
+    margin-bottom: 2px;
+}
+.cubeGLTool_clipfs {
+    margin-top: 10px;
+    padding: 8px;
+    border: 1px solid var(--color-i);
+    border-radius: 4px;
+}
+.cubeGLTool_cliplegend {
+    font-size: 11px;
+    color: var(--color-a4);
+    margin-bottom: 4px;
+}
+.cubeGLTool_cliplabel {
+    color: var(--color-h);
+}
+.cubeGLTool_dual {
+    position: relative;
+    height: 26px;
+}
+.cubeGLTool_dual input[type='range'] {
+    position: absolute;
+    left: 0;
+    top: 8px;
+    margin: 0;
+    width: 100%;
+    -webkit-appearance: none;
+    appearance: none;
+    background: none;
+    pointer-events: none;
+}
+.cubeGLTool_dual input[type='range']::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    pointer-events: auto;
+    height: 14px;
+    width: 14px;
+    border-radius: 50%;
+    background: var(--color-h);
+    border: 2px solid #fff;
+    cursor: pointer;
+    margin-top: 0;
+}
+.cubeGLTool_hint {
+    color: var(--color-a4);
+    font-size: 10px;
+    margin-top: 10px;
+}
